@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroPulse Agri-IoT | نظام كهروميكانيكي نبضي لحصاد مياه الأمطار وتوليد الطاقة الدقيقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111a;
+      --bg-soft: #0d1d2b;
+      --card: rgba(15, 31, 46, 0.85);
+      --card-border: rgba(56, 189, 248, 0.2);
+      --text: #eef6fc;
+      --muted: #9ab3c7;
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #102a43 0%, var(--bg) 55%, #050b11 100%);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 26, 0.82);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--cyan);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 70px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .hero-main {
+      background: linear-gradient(145deg, rgba(16, 38, 58, 0.92), rgba(9, 21, 33, 0.92));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #041019;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .hero-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .stat-val.emerald { color: var(--emerald); }
+    .stat-val.amber { color: var(--amber); }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* Section Headers */
+    section {
+      margin-top: 48px;
+    }
+
+    .sec-head {
+      margin-bottom: 20px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* 3D Twin Section */
+    .twin-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .canvas-box {
+      position: relative;
+      background: #060e16;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    #threeCanvas {
+      width: 100%;
+      height: 460px;
+      display: block;
+      cursor: grab;
+    }
+
+    #threeCanvas:active {
+      cursor: grabbing;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(10, 23, 35, 0.92);
+      border-top: 1px solid var(--card-border);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pulse-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .pulse-pill.pulsing {
+      color: var(--amber);
+    }
+
+    .inspector-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .part-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active, .chip:hover {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .inspector-detail {
+      background: rgba(6, 15, 24, 0.75);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .inspector-detail h3 {
+      color: var(--cyan);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .inspector-detail p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Cards & Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card ul {
+      padding-right: 18px;
+    }
+
+    .stage-num {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    /* Calculator */
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .slider-label span:last-child {
+      color: var(--cyan);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .res-tile {
+      background: rgba(6, 15, 24, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .res-tile .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .res-tile .lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .formula-box {
+      margin-top: 14px;
+      background: rgba(6, 15, 24, 0.85);
+      border-right: 4px solid var(--cyan);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 28px 20px;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .twin-grid, .calc-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>HydroPulse Agri-IoT</span>
+      </div>
+      <nav>
+        <a href="#twin">المجسم 3D</a>
+        <a href="#stages">آلية العمل</a>
+        <a href="#calculator">حاسبة الأداء</a>
+        <a href="#components">المكونات</a>
+        <a href="#feasibility">الجدوى والمخاطر</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" style="margin-top: 0;">
+      <div class="hero-main">
+        <div class="badge">دراسة بحثية • ترابط المياه والطاقة والغذاء (WEF Nexus)</div>
+        <h1>تصميم وتطوير نظام كهروميكانيكي نبضي لحصاد مياه الأمطار وتوليد الطاقة الدقيقة للتطبيقات الزراعية الذكية في المناطق الجبلية</h1>
+        <p class="hero-sub">
+          نظام متكامل يجمع مياه الأمطار في خزانات علوية ويطلقها على شكل <strong>نبضات ضغط هيدروليكية مركزة</strong> لتدوير توربين مائي دقيق وتوليد طاقة نظيفة، ثم يعيد استخدام المياه نفسها في <strong>ري ذكي مؤتمت</strong> عبر متحكم دقيق وحساسات رطوبة التربة في دورة مغلقة (Closed-Loop).
+        </p>
+        <div class="cta-row">
+          <a href="#twin" class="btn btn-primary">استكشف المجسم ثلاثي الأبعاد</a>
+          <a href="#calculator" class="btn btn-ghost">احسب العائد المائي والطاقي</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="stat-card">
+          <div class="stat-val">5 – 20 م</div>
+          <div class="stat-label">فرق الارتفاع (Head) في التطبيق الجبلي المرجعي</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val emerald">80k – 100k لتر</div>
+          <div class="stat-label">حصاد سنوي تقديري لسطح 200 م² عند 500 مم/سنة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val amber">+40%</div>
+          <div class="stat-label">تقليل هدر مياه الري عبر الري النبضي الذكي</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0 كربون</div>
+          <div class="stat-label">تشغيل ذاتي بالجاذبية وتكلفة تشغيلية شبه معدومة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Digital Twin -->
+    <section id="twin">
+      <div class="sec-head">
+        <h2>التوأم الرقمي ثلاثي الأبعاد (3D Digital Twin)</h2>
+        <p>اسحب لتدوير المجسم، استخدم عجلة الماوس للتقريب أو التبعيد، أو اختر جزءاً لفحص دوره الهندسي ومحاكاة النبضة الهيدروليكية.</p>
+      </div>
+
+      <div class="twin-grid">
+        <div>
+          <div class="canvas-box">
+            <canvas id="threeCanvas"></canvas>
+          </div>
+          <div class="canvas-toolbar">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button id="triggerPulseBtn" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">⚡ إطلاق نبضة مائية الآن</button>
+              <button id="autoPulseBtn" class="btn btn-ghost" style="padding: 8px 14px; font-size: 0.88rem;">وضع النبض التلقائي: نشط</button>
+              <button id="resetCamBtn" class="btn btn-ghost" style="padding: 8px 14px; font-size: 0.88rem;">إعادة ضبط الزاوية</button>
+            </div>
+            <div id="pulseStatus" class="pulse-pill">● جاهز لتجميع النبضة</div>
+          </div>
+        </div>
+
+        <div class="inspector-card">
+          <h3>فاحص مكونات المنظومة</h3>
+          <p style="font-size: 0.88rem; color: var(--muted);">اختر مكوناً لعرض وظيفته في النموذج المصغر والتطبيق الجبلي:</p>
+          <div class="part-chips" id="partChips"></div>
+          <div class="inspector-detail" id="inspectorBox">
+            <h3 id="partTitle">الخزان العلوي وآلية النبض</h3>
+            <p id="partDesc">يجمع مياه الأمطار من السطح أو المنحدر لخلق فرق ارتفاع (Head) ويطلقها كدفعة ضغط قوية عبر صمام نبضي أو نظام تفريغ ذاتي (Siphon) لتجاوز عزم قصور التوربين.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Stages -->
+    <section id="stages">
+      <div class="sec-head">
+        <h2>المراحل الأربع للدورة المغلقة (Closed-Loop WEF Cycle)</h2>
+        <p>تتكامل الهندسة الميكانيكية والكهربائية والذكية في أربع مراحل متسلسلة دون هدر للموارد.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="stage-num">1</div>
+          <h3>التجميع والضغط النبضي</h3>
+          <p>تجميع الأمطار في خزان علوي مزود بآلية تحكم نبضي أو سيفون لإطلاق المياه على شكل نبضات عالية الضغط عند الوصول للمستوى المطلوب.</p>
+        </div>
+        <div class="card">
+          <div class="stage-num">2</div>
+          <h3>التوليد الكهروميكانيكي</h3>
+          <p>اندفاع النبضة عبر أنبوب التدفق لتدوير توربين مائي دقيق ومولد طاقة، ثم تنظيم الجهد وتخزينه في بطارية قابلة للشحن (12V / 5V).</p>
+        </div>
+        <div class="card">
+          <div class="stage-num">3</div>
+          <h3>التجميع السفلي النقي</h3>
+          <p>استقبال المياه الخارجة من التوربين في خزان سفلي دون تغيير في نقائها أو خصائصها الكيميائية لتكون جاهزة للري الزراعي.</p>
+        </div>
+        <div class="card">
+          <div class="stage-num">4</div>
+          <h3>الري الذكي المؤتمت</h3>
+          <p>تشغيل متحكم دقيق (Arduino Nano / ESP32) وحساس رطوبة تربة لفتح صمام كهربائي مصغر (Solenoid Valve) بالتنقيط عند الحاجة فقط.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Physics & Interactive Calculator -->
+    <section id="calculator">
+      <div class="sec-head">
+        <h2>الفيزياء الحاكمة وحاسبة الأداء التقديري</h2>
+        <p>تحويل طاقة الوضع الجاذبية إلى طاقة حركية ثم كهربائية وفق معادلات الدراسة البحثية.</p>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>مساحة التجميع السطحي (م²)</span>
+              <span id="areaVal">200 م²</span>
+            </div>
+            <input type="range" id="areaInput" min="20" max="1000" step="10" value="200" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>متوسط الهطول المطري السنوي (مم/سنة)</span>
+              <span id="rainVal">500 مم</span>
+            </div>
+            <input type="range" id="rainInput" min="150" max="1200" step="25" value="500" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>فرق الارتفاع الهندسي Head (م)</span>
+              <span id="headVal">15 م</span>
+            </div>
+            <input type="range" id="headInput" min="2" max="30" step="1" value="15" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>كفاءة منظومة التوليد الكلية η (%)</span>
+              <span id="effVal">35%</span>
+            </div>
+            <input type="range" id="effInput" min="10" max="75" step="5" value="35" />
+          </div>
+
+          <div class="formula-box">
+            E_potential = m · g · h &nbsp;&nbsp;|&nbsp;&nbsp; P_elec = η · ρ · g · Q · h
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="res-tile">
+            <div class="num" id="outWater">100,000 لتر</div>
+            <div class="lbl">المياه المحصودة سنوياً (بمعامل تجميع 100% نظري)</div>
+          </div>
+          <div class="res-tile">
+            <div class="num" id="outEnergy">14.29 kWh</div>
+            <div class="lbl">الطاقة الكهربائية الكامنة/المولدة سنوياً (تقديري)</div>
+          </div>
+          <div class="res-tile">
+            <div class="num" id="outSavedWater">40,000 لتر+</div>
+            <div class="lbl">وفورات مياه ري إضافية (~40% بالري النبضي الذكي)</div>
+          </div>
+          <div class="res-tile">
+            <div class="num" id="outPulses">10,000 نبضة</div>
+            <div class="lbl">عدد نبضات تفريغ مرجعية (لكل نبضة 10 لتر)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prototype Components Table -->
+    <section id="components">
+      <div class="sec-head">
+        <h2>مواصفات النموذج الأولي (Prototype Components)</h2>
+        <p>مكونات اقتصادية وعملية لمحاكاة المتغيرات الفيزيائية للنظام الحقيقي ضمن ميزانية طلابية محدودة.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الجزء في المجسم</th>
+              <th>المكون العملي المقترح</th>
+              <th>الوظيفة الهندسية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الخزان العلوي</strong></td>
+              <td>زجاجة بلاستيكية شفافة (سعة 5–10 لتر) مرفوعة على حامل</td>
+              <td>محاكاة خزان السقف أو التجمع الجبلي وخلق فرق الارتفاع (Head) لتوليد طاقة الوضع.</td>
+            </tr>
+            <tr>
+              <td><strong>آلية النبض</strong></td>
+              <td>صمام ميكانيكي بسيط أو نظام تفريغ ذاتي (Siphon mechanism)</td>
+              <td>تجميع المياه وإطلاقها على شكل دفعة ضغط قوية ومفاجئة لتشغيل التوربين بكفاءة.</td>
+            </tr>
+            <tr>
+              <td><strong>أنبوب التدفق</strong></td>
+              <td>أنبوب بلاستيكي شفاف بقطر صغير / ربر أو بلاستيك مرن</td>
+              <td>توجيه المياه من الخزان العلوي إلى التوربين بسرعة وعزم عاليين.</td>
+            </tr>
+            <tr>
+              <td><strong>التوربين والمولد</strong></td>
+              <td>دينامو أو محرك DC صغير جداً مثبت عليه مروحة بلاستيكية دقيقة</td>
+              <td>تحويل الطاقة الحركية للمياه المندفاعة إلى طاقة كهربائية متذبذبة.</td>
+            </tr>
+            <tr>
+              <td><strong>دائرة الطاقة</strong></td>
+              <td>منظم جهد بسيط (Voltage Regulator / Diode) مع بطارية ليثيوم صغيرة (5V/12V)</td>
+              <td>تنظيم وتخزين الكهرباء الناتجة لحماية وحدات التحكم من التذبذب.</td>
+            </tr>
+            <tr>
+              <td><strong>المتحكم الذكي</strong></td>
+              <td>لوحة Arduino Nano أو ESP32 منخفضة استهلاك الطاقة</td>
+              <td>تلقي بيانات الحساسات وإصدار أوامر فتح وإغلاق الري الذكي.</td>
+            </tr>
+            <tr>
+              <td><strong>حساس التربة والري</strong></td>
+              <td>حساس رطوبة التربة (Soil Moisture Sensor) + صمام كهربائي مصغر (Mini Solenoid Valve)</td>
+              <td>مراقبة جفاف التربة وسقي النبتة بالتنقيط بالكمية المطلوبة فقط.</td>
+            </tr>
+            <tr>
+              <td><strong>الخزان السفلي</strong></td>
+              <td>وعاء بلاستيكي تجميعي تحت التوربين</td>
+              <td>تجميع المياه النقية بعد التوليد لإعادة استخدامها في الري.</td>
+            </tr>
+            <tr>
+              <td><strong>منصة المراقبة الرقمية</strong></td>
+              <td>تطبيق ويب تفاعلي (3D Web Dashboard) مرتبط بوحدة التحكم</td>
+              <td>عرض مجسم 3D، تتبع مسار المياه والطاقة، وعرض القراءات وحالة الطقس لحظياً.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Risks & Feasibility -->
+    <section id="feasibility">
+      <div class="sec-head">
+        <h2>تحليل المخاطر وخطط التخفيف (Risk Analysis & Mitigation)</h2>
+        <p>إجراءات هندسية وقائية لضمان استمرارية التشغيل وموثوقية النظام ميدانياً.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الخطر المحتمل</th>
+              <th>التأثير الهيدروليكي أو التشغيلي</th>
+              <th>الحل الهندسي المقترح (Mitigation)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>انقطاع الأمطار والجفاف الموسمي</strong></td>
+              <td>تراجع تدفق المياه وتوقف التوربين وتوقف توليد الطاقة ونقص مياه الري.</td>
+              <td>دمج لوح شمسي صغير (Hybrid System) لشحن البطاريات صيفاً، واعتماد الخزان الأرضي كاحتياطي استراتيجي للمياه.</td>
+            </tr>
+            <tr>
+              <td><strong>انسداد الأنابيب والتوربين بالشوائب والأوراق</strong></td>
+              <td>إعاقة التدفق أو تلف شفرات التوربين الدقيق.</td>
+              <td>تركيب فلتر أولي ومصيدة شوائب (First-Flush Diverter) في مدخل الخزان العلوي لعزل الأوساخ مسبقاً.</td>
+            </tr>
+            <tr>
+              <td><strong>تذبذب الجهد الكهربائي الناتج من التوربين</strong></td>
+              <td>خطر تلف وحدات التحكم الدقيقة والأردوينو.</td>
+              <td>استخدام منظم جهد إلكتروني ومنظم شحن (Voltage Regulator & Charge Controller) لتثبيت التيار وتخزينه بأمان.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>تصميم وتطوير نظام كهروميكانيكي نبضي لحصاد مياه الأمطار وتوليد الطاقة الدقيقة للتطبيقات الزراعية الذكية في المناطق الجبلية</strong></p>
+    <p>إعداد الطالب: طارق صالح أحمد المحاسنة • كلية الهندسة — هندسة القوى الكهربائية والميكاترونكس / هندسة الصيانة الكهروميكانيكية (2026)</p>
+  </footer>
+
+  <!-- Three.js via CDN -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script>
+    // --- Calculator Logic ---
+    const areaInput = document.getElementById('areaInput');
+    const rainInput = document.getElementById('rainInput');
+    const headInput = document.getElementById('headInput');
+    const effInput = document.getElementById('effInput');
+
+    function updateCalc() {
+      const area = parseFloat(areaInput.value);
+      const rain = parseFloat(rainInput.value);
+      const head = parseFloat(headInput.value);
+      const eff = parseFloat(effInput.value) / 100;
+
+      document.getElementById('areaVal').textContent = `${area} م²`;
+      document.getElementById('rainVal').textContent = `${rain} مم`;
+      document.getElementById('headVal').textContent = `${head} م`;
+      document.getElementById('effVal').textContent = `${Math.round(eff * 100)}%`;
+
+      // 1 mm rain on 1 m^2 = 1 liter
+      const liters = area * rain;
+      const massKg = liters; // ~1 kg per liter
+      const g = 9.81;
+      // Potential energy in Joules = m * g * h -> convert to kWh (1 kWh = 3,600,000 J)
+      const energyKwh = (massKg * g * head * eff) / 3600000;
+      const savedWater = Math.round(liters * 0.4);
+      const pulses = Math.round(liters / 10);
+
+      document.getElementById('outWater').textContent = `${liters.toLocaleString()} لتر`;
+      document.getElementById('outEnergy').textContent = `${energyKwh.toFixed(2)} kWh`;
+      document.getElementById('outSavedWater').textContent = `${savedWater.toLocaleString()} لتر+`;
+      document.getElementById('outPulses').textContent = `${pulses.toLocaleString()} نبضة`;
+    }
+
+    [areaInput, rainInput, headInput, effInput].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // --- Component Inspector Data ---
+    const partsData = [
+      {
+        id: 'upperTank',
+        label: 'الخزان العلوي',
+        title: 'الخزان العلوي (Upper Head Tank)',
+        desc: 'يجمع مياه الأمطار من السطح أو المنحدر الجبلي لخلق فرق ارتفاع (Head) يحول طاقة الوضع الجاذبية إلى ضغط هيدروليكي.'
+      },
+      {
+        id: 'pulseValve',
+        label: 'آلية النبض',
+        title: 'آلية التدفق النبضي (Pulsed / Siphon Mechanism)',
+        desc: 'تحتجز المياه حتى الوصول لمستوى ضغط محدد ثم تطلقها كنبضة قوية وسريعة لتجاوز عزم القصور الذاتي للتوربين.'
+      },
+      {
+        id: 'turbine',
+        label: 'التوربين والمولد',
+        title: 'التوربين الدقيق والمولد (Micro-Turbine & Generator)',
+        desc: 'تدور شفرات التوربين بفعل النبضة المائية المندفعة وتدير المولد لإنتاج طاقة كهربائية نظيفة.'
+      },
+      {
+        id: 'controller',
+        label: 'دائرة الطاقة والأردوينو',
+        title: 'تنظيم الطاقة ووحدة التحكم (Regulator, Battery & MCU)',
+        desc: 'ينظم الجهد ويخزن الطاقة في البطارية لتشغيل Arduino Nano / ESP32 وحساس رطوبة التربة وصمام الري.'
+      },
+      {
+        id: 'lowerTank',
+        label: 'الخزان السفلي والري',
+        title: 'الخزان السفلي والري الذكي (Closed-Loop Irrigation)',
+        desc: 'يجمع المياه النقية بعد التوربين ويضخها عبر نبضات ري بالتنقيط عند جفاف التربة دون أي إهدار.'
+      }
+    ];
+
+    const partChips = document.getElementById('partChips');
+    const partTitle = document.getElementById('partTitle');
+    const partDesc = document.getElementById('partDesc');
+
+    let selectedPartId = 'upperTank';
+
+    function renderChips() {
+      partChips.innerHTML = '';
+      partsData.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (p.id === selectedPartId ? ' active' : '');
+        btn.textContent = p.label;
+        btn.onclick = () => {
+          selectedPartId = p.id;
+          partTitle.textContent = p.title;
+          partDesc.textContent = p.desc;
+          renderChips();
+          highlightMesh(p.id);
+        };
+        partChips.appendChild(btn);
+      });
+    }
+
+    // --- Three.js 3D Scene ---
+    const canvas = document.getElementById('threeCanvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060e16);
+
+    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+    const defaultCamPos = new THREE.Vector3(7.5, 5.2, 9.5);
+    camera.position.copy(defaultCamPos);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.85);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    dirLight.position.set(8, 14, 10);
+    scene.add(dirLight);
+
+    const gridHelper = new THREE.GridHelper(16, 16, 0x1e3a5f, 0x0f2236);
+    gridHelper.position.y = -2.6;
+    scene.add(gridHelper);
+
+    const systemGroup = new THREE.Group();
+    scene.add(systemGroup);
+
+    // Materials
+    const tankMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35, roughness: 0.2 });
+    const waterMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.82, roughness: 0.15 });
+    const pulseWaterMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0284c7, emissiveIntensity: 0.6 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6, roughness: 0.3 });
+    const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.4 });
+    const mcuMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4 });
+    const soilMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 });
+
+    // 1. Upper Tank (top-left elevated)
+    const upperTankGroup = new THREE.Group();
+    upperTankGroup.position.set(-2.5, 2.3, 0);
+    const upperShell = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 2.0, 24), tankMat);
+    const upperWater = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 1.4, 24), waterMat);
+    upperWater.position.y = -0.22;
+    const standLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 2.6, 12), metalMat);
+    standLeg.position.y = -2.2;
+    upperTankGroup.add(upperShell, upperWater, standLeg);
+    systemGroup.add(upperTankGroup);
+
+    // 2. Pulse Valve & Pipe down to Turbine
+    const pulseGroup = new THREE.Group();
+    const valveMesh = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+    valveMesh.position.set(-2.5, 0.9, 0);
+    const pipeVert = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 2.6, 16), tankMat);
+    pipeVert.position.set(-2.5, -0.5, 0);
+    pulseGroup.add(valveMesh, pipeVert);
+    systemGroup.add(pulseGroup);
+
+    // 3. Micro-Turbine & Generator
+    const turbineGroup = new THREE.Group();
+    turbineGroup.position.set(-1.3, -1.6, 0);
+    const turbineHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.5, 24), metalMat);
+    turbineHousing.rotation.x = Math.PI / 2;
+    const rotorGroup = new THREE.Group();
+    rotorGroup.position.z = 0.28;
+    for (let i = 0; i < 6; i++) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.95, 0.06), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+      blade.rotation.z = (i * Math.PI) / 3;
+      rotorGroup.add(blade);
+    }
+    const genBody = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.0, 20), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7 }));
+    genBody.rotation.z = Math.PI / 2;
+    genBody.position.x = 1.05;
+    turbineGroup.add(turbineHousing, rotorGroup, genBody);
+    systemGroup.add(turbineGroup);
+
+    // 4. Controller, Battery & Soil/Irrigation Bed
+    const ctrlGroup = new THREE.Group();
+    ctrlGroup.position.set(1.8, 0.4, -0.8);
+    const batteryMesh = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.8, 0.7), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    const mcuMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.6), mcuMat);
+    mcuMesh.position.set(1.3, 0.2, 0);
+    ctrlGroup.add(batteryMesh, mcuMesh);
+    systemGroup.add(ctrlGroup);
+
+    // 5. Lower Tank & Smart Crop Bed
+    const lowerGroup = new THREE.Group();
+    lowerGroup.position.set(-1.3, -2.35, 0.8);
+    const lowerTank = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.5, 1.4), tankMat);
+    const lowerWater = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.35, 1.25), waterMat);
+    lowerWater.position.y = -0.04;
+
+    const cropBed = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.45, 1.5), soilMat);
+    cropBed.position.set(4.3, 0.25, -0.4);
+
+    // Plants
+    for (let x = -0.8; x <= 0.8; x += 0.8) {
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.7, 8), emeraldMat);
+      stem.position.set(4.3 + x, 0.8, -0.4);
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), emeraldMat);
+      leaf.scale.set(1.2, 0.6, 1.0);
+      leaf.position.set(4.3 + x, 1.15, -0.4);
+      lowerGroup.add(stem, leaf);
+    }
+
+    lowerGroup.add(lowerTank, lowerWater, cropBed);
+    systemGroup.add(lowerGroup);
+
+    // Pulsing water packet
+    const pulsePacket = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), pulseWaterMat);
+    pulsePacket.visible = false;
+    systemGroup.add(pulsePacket);
+
+    const partMap = {
+      upperTank: upperTankGroup,
+      pulseValve: pulseGroup,
+      turbine: turbineGroup,
+      controller: ctrlGroup,
+      lowerTank: lowerGroup
+    };
+
+    function highlightMesh(id) {
+      Object.entries(partMap).forEach(([key, grp]) => {
+        grp.scale.setScalar(key === id ? 1.05 : 1.0);
+      });
+    }
+
+    // Pulse animation state
+    let pulseActive = false;
+    let pulseProgress = 0;
+    let autoPulse = true;
+    let autoTimer = 0;
+    let turbineSpinSpeed = 0.015;
+
+    const pulseStatusEl = document.getElementById('pulseStatus');
+    const triggerPulseBtn = document.getElementById('triggerPulseBtn');
+    const autoPulseBtn = document.getElementById('autoPulseBtn');
+    const resetCamBtn = document.getElementById('resetCamBtn');
+
+    function startPulse() {
+      pulseActive = true;
+      pulseProgress = 0;
+      pulsePacket.visible = true;
+      pulseStatusEl.textContent = '⚡ نبضة ضغط هيدروليكية قيد التفريغ...';
+      pulseStatusEl.classList.add('pulsing');
+    }
+
+    triggerPulseBtn.onclick = startPulse;
+    autoPulseBtn.onclick = () => {
+      autoPulse = !autoPulse;
+      autoPulseBtn.textContent = `وضع النبض التلقائي: ${autoPulse ? 'نشط' : 'متوقف'}`;
+    };
+    resetCamBtn.onclick = () => {
+      camera.position.copy(defaultCamPos);
+      systemGroup.rotation.set(0, 0, 0);
+    };
+
+    // Mouse drag rotation & zoom
+    let isDragging = false;
+    let prevX = 0, prevY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', () => isDragging = false);
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      systemGroup.rotation.y += dx * 0.008;
+      systemGroup.rotation.x = Math.max(-0.5, Math.min(0.6, systemGroup.rotation.x + dy * 0.006));
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camera.position.multiplyScalar(e.deltaY > 0 ? 1.06 : 0.94);
+      camera.position.clampLength(5.5, 18);
+    }, { passive: false });
+
+    window.addEventListener('resize', () => {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      camera.aspect = canvas.clientWidth / canvas.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (!isDragging) {
+        systemGroup.rotation.y += 0.0022;
+      }
+
+      if (autoPulse && !pulseActive) {
+        autoTimer += 0.016;
+        if (autoTimer > 3.6) {
+          autoTimer = 0;
+          startPulse();
+        }
+      }
+
+      if (pulseActive) {
+        pulseProgress += 0.018;
+        if (pulseProgress < 0.55) {
+          // Fall from upper tank (-2.5, 1.4) to turbine (-1.3, -1.6)
+          const t = pulseProgress / 0.55;
+          pulsePacket.position.set(
+            -2.5 + t * 1.2,
+            1.4 - t * 3.0,
+            0
+          );
+        } else if (pulseProgress <= 1.0) {
+          // Boost turbine spin & move to lower tank
+          const t = (pulseProgress - 0.55) / 0.45;
+          turbineSpinSpeed = 0.24;
+          pulsePacket.position.set(
+            -1.3,
+            -1.6 - t * 0.75,
+            t * 0.8
+          );
+        } else {
+          pulseActive = false;
+          pulsePacket.visible = false;
+          pulseStatusEl.textContent = '● جاهز لتجميع النبضة';
+          pulseStatusEl.classList.remove('pulsing');
+        }
+      }
+
+      turbineSpinSpeed += (0.015 - turbineSpinSpeed) * 0.03;
+      rotorGroup.rotation.z += turbineSpinSpeed;
+
+      renderer.render(scene, camera);
+    }
+
+    renderChips();
+    animate();
+  </script>
+</body>
+</html>
